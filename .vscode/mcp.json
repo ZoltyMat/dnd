@@ -1,0 +1,28 @@
+{
+  "servers": {
+    "dnd-5e": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "/Users/mathewstrommen/git_projects/dnd/mcp-servers/dnd-mcp/dist/index.js"
+      ],
+      "description": "D&D 5e MCP server with 40+ tools: spell lookup, monster stats, encounter builder, character tools via Open5e API"
+    },
+    "memory": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"],
+      "description": "Persistent knowledge graph for NPCs, world state, campaign events, and continuity across sessions"
+    },
+    "filesystem": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/mathewstrommen/git_projects/dnd"
+      ],
+      "description": "Read/write access to all campaign files: character sheets, session logs, world notes, memory files"
+    }
+  }
+}

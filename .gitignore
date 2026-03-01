@@ -1,0 +1,6 @@
+mcp-servers/dnd-mcp/node_modules/
+mcp-servers/dnd-mcp/dist/
+*.db-shm
+*.db-wal
+*.db
+.DS_Store

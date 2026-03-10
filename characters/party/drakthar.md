@@ -103,8 +103,8 @@
 
 | Level | Total | Used | Remaining |
 |-------|-------|------|-----------|
-| 1st | 4 | 0 | ☐☐☐☐ |
-| 2nd | 2 | 0 | ☐☐ |
+| 1st | 3 | 0 | ☐☐☐ |
+| 2nd | 0 | 0 | — |
 
 **Spell Save DC**: 13 (8 + 2 prof + 3 CHA)  
 **Spell Attack Bonus**: +5

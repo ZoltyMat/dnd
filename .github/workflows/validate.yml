@@ -1,0 +1,86 @@
+name: Validate Campaign State
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run tests
+        run: |
+          echo "🧪 Running test suite..."
+          npm test
+
+      - name: Run test suite
+        run: |
+          echo "🧪 Running test suite..."
+          npm test
+
+      - name: Validate character sheet
+        run: |
+          echo "🎲 Validating Drak'Thar character sheet..."
+          node scripts/validate-character.js
+
+      - name: Check session numbering
+        run: |
+          echo "📖 Checking session numbering..."
+          SESSION_COUNT=$(ls sessions/ | grep -E '^session-[0-9]{3}' | wc -l)
+          echo "Found $SESSION_COUNT session logs"
+          
+          # Check for gaps in numbering
+          EXPECTED=0
+          for file in $(ls sessions/ | grep -E '^session-[0-9]{3}' | sort); do
+            NUM=$(echo $file | grep -oE '[0-9]{3}' | head -1)
+            if [ "$NUM" != "$(printf '%03d' $EXPECTED)" ]; then
+              echo "⚠️  Warning: Session numbering gap detected (expected $EXPECTED, found $NUM)"
+            fi
+            EXPECTED=$((10#$NUM + 1))
+          done
+
+      - name: Validate memory files exist
+        run: |
+          echo "🧠 Checking memory files..."
+          test -f memory/recent-events.md || (echo "❌ missing memory/recent-events.md" && exit 1)
+          test -f memory/world-state.md || (echo "❌ missing memory/world-state.md" && exit 1)
+          test -f memory/lessons-learned.md || (echo "❌ missing memory/lessons-learned.md" && exit 1)
+          echo "✅ All memory files present"
+
+      - name: Check for TODO markers
+        run: |
+          echo "🔍 Checking for incomplete sections..."
+          if grep -r "TODO\|FIXME\|(fill in)" characters/ memory/ --include="*.md" | grep -v "validate.yml"; then
+            echo "⚠️  Found incomplete sections (see above)"
+            echo "This is a warning only, not failing the build"
+          else
+            echo "✅ No incomplete sections found"
+          fi
+
+      - name: Validate MCP server build
+        run: |
+          echo "🔧 Building MCP server..."
+          cd mcp-servers/dnd-mcp
+          npm install --silent
+          npm run build
+          echo "✅ MCP server builds successfully"
+
+      - name: Summary
+        if: success()
+        run: |
+          echo "✅ All validation checks passed!"
+          echo ""
+          echo "Character: Drak'Thar (Level $(grep -oP '(?<=\*\*Level\*\* \| )\d+' characters/party/drakthar.md))"
+          echo "Sessions: $(ls sessions/ | grep -E '^session-[0-9]{3}' | wc -l) completed"
+          echo "Campaign health: ✅ Good"

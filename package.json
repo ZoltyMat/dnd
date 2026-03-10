@@ -1,0 +1,24 @@
+{
+  "name": "asverra-dnd-campaign",
+  "version": "1.0.0",
+  "description": "D&D 5e campaign with GitHub Copilot as DM",
+  "type": "module",
+  "scripts": {
+    "test": "node --test scripts/tests/*.test.js",
+    "test:watch": "node --test --watch scripts/tests/*.test.js",
+    "validate": "node scripts/validate-character.js",
+    "end-session": "node scripts/end-session.js",
+    "roll": "node scripts/dice-roller.js"
+  },
+  "keywords": [
+    "dnd",
+    "dungeons-dragons",
+    "ttrpg",
+    "campaign"
+  ],
+  "author": "Mathew Strommen",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -21,7 +21,7 @@ A fully structured D&D 5e campaign played via GitHub Copilot Chat. Copilot acts 
 ### During Play
 
 - **Actions**: Just describe what you want to do. The DM will tell you what to roll and what the DC is.
-- **Dice**: Roll physical dice, or say "roll for me" and Copilot will narrate a result
+- **Dice**: Use `node scripts/dice-roller.js 1d20+6` for logged rolls, or say "roll for me" and Copilot will narrate
 - **Rules questions**: Ask the DM in-character or type `[DM mode: question]` to step outside the narrative
 - **Combat**: paste [`prompts/combat.md`](prompts/combat.md) to set up a fight properly
 - **Resting**: paste the relevant section from [`prompts/rest.md`](prompts/rest.md)
@@ -33,7 +33,75 @@ When you're done, paste the contents of [`prompts/end-session.md`](prompts/end-s
 - Write a session log
 - Confirm what changed in the world
 
-Then commit and push: `git add -A && git commit -m "Session [N]: [brief description]" && git push`
+Then use the automated session manager:
+
+```bash
+node scripts/end-session.js
+```
+
+This will validate the character sheet, check memory updates, commit with proper format, and optionally push.
+
+**Or manually:** `git add -A && git commit -m "Session [N]: [brief description]" && git push`
+
+---
+
+## Automation & Scripts
+
+This campaign includes automation tools for validation and workflow management.
+
+### Session Manager
+
+```bash
+node scripts/end-session.js
+```
+
+Automated workflow that:
+- ✅ Validates character sheet
+- ✅ Checks memory file updates
+- ✅ Creates/verifies session log
+- ✅ Commits with proper format
+- ✅ Optionally pushes to remote
+
+### Character Validator
+
+```bash
+node scripts/validate-character.js
+```
+
+Validates Drak'Thar's character sheet against D&D 5e rules:
+- Level/proficiency bonus match
+- XP correct for level
+- HP within range
+- Spell slots match Paladin progression
+
+### Dice Roller
+
+```bash
+# Basic roll
+node scripts/dice-roller.js 2d6+4
+
+# With advantage
+node scripts/dice-roller.js 1d20 --advantage
+
+# With context logging
+node scripts/dice-roller.js 8d6 --context "Fireball damage"
+```
+
+Features:
+- Cryptographically secure RNG
+- Advantage/disadvantage support
+- Auto-logs all rolls to `rolls.jsonl`
+- Natural 20/1 detection
+
+### CI/CD
+
+GitHub Actions automatically validates on every commit:
+- Character sheet rules
+- Session numbering
+- Memory files exist
+- MCP server builds
+
+See [`scripts/README.md`](scripts/README.md) for full documentation.
 
 ---
 

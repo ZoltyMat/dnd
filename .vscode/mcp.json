@@ -4,7 +4,7 @@
       "type": "stdio",
       "command": "node",
       "args": [
-        "/Users/mathewstrommen/git_projects/dnd/mcp-servers/dnd-mcp/dist/index.js"
+        "${workspaceFolder}/mcp-servers/dnd-mcp/dist/index.js"
       ],
       "description": "D&D 5e MCP server with 40+ tools: spell lookup, monster stats, encounter builder, character tools via Open5e API"
     },
@@ -20,7 +20,7 @@
       "args": [
         "-y",
         "@modelcontextprotocol/server-filesystem",
-        "/Users/mathewstrommen/git_projects/dnd"
+        "${workspaceFolder}"
       ],
       "description": "Read/write access to all campaign files: character sheets, session logs, world notes, memory files"
     }
